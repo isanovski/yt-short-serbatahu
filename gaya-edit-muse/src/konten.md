@@ -7,7 +7,9 @@ File pusat repo ini. Peta keputusan, prinsip inti, dan semua angka gaya tiap sis
 - `sport`: Sistem Sport Muse — standar lini sport — template eksekusi `template/sport/` — studi kanal pembanding: `StudiKanalSport.md` — Shorts punya TIGA style resmi terkunci (dibekukan 26 Nov 2026): A Cutout Pop-up, B Selingan, C Revisi Terakhir — spesifikasi lengkap `SportTigaStyle.md`, angka ringkas di `tigaStyleSport` bawah
 - `eksperimen`: template dan pack pihak ketiga (Maliki, motion-skills) — bukan standar, wajib dilabeli eksperimen
 - `stickman`: skill `directing-stickman-videos`, Mode Autopilot — lini sendiri
-- `kartun3d`: skill `cartoon-3d-short` — lini sendiri, chat khusus
+- `kartun3d`: skill `cartoon-3d-short` — lini sendiri, chat khusus — DITUTUP: Remotion dihapus total dari VM 30 Nov 2026
+- `anime`: lini anime bahasa Inggris faceless (channel bekas ±600 subscriber, penonton luar negeri) — aturan keras: gambar AI dilarang total, visual hanya footage anime asli atau panel manga asli — spesifikasi `Anime.md`, angka ringkas di `angkaAnime` bawah — mesin produksinya HyperFrames
+- `hyperframes`: MESIN produksi HTML ke MP4 (bukan lini konten) — lintas lini, terpasang dan terbukti di VM sejak 30 Nov 2026, pengganti Remotion — spesifikasi dan pelajaran produksinya `HyperFrames.md`, ringkasan di `mesinHyperFrames` bawah
 
 ## prinsip
 1. VO dulu: naskah ke Bos, Bos merekam, visual mengikuti timing suaranya. Naskah bersih adalah kebenaran, bukan transkrip otomatis.
@@ -49,6 +51,27 @@ Shorts Aspal Rumput resmi tiga style (dibekukan Bos 26 Nov 2026, spesifikasi len
 - `styleA-cutout-popup`: style utama — intro cutout 5 detik (subjek raksasa dari bawah, teks Anton tumpuk kata inti kuning terbesar, badge pill merah, latar spesifik episode bukan latar bawaan berulang, tanpa watermark/caption selama intro) — VO 200-280 kata — durasi 85-115 detik — penutup pertanyaan A/B — mesin sport penuh (14 preset subtitle maks 3 kata, 20 template penjelasan, palet acak, SFX pustaka, angka statis) — watermark ikon bola sesudah intro
 - `styleB-selingan`: model episode Jay Idzes — slideshow foto pers satu foto per fakta + 1-2 sisipan footage — tanpa kartu intro terpisah (detik pertama foto full frame + teks Anton pop) — durasi sekitar 40 detik — subtitle wajib preset mesin sport, teks penjelasan wajib kartu pool template mesin — angka STATIS penuh, penghitung berjalan DILARANG (aturan Bos 26 Nov 2026) — watermark bola belah dua sesudah intro — isi/urutan/sudut cerita wajib orisinal
 - `styleC-revisi-terakhir`: durasi 40-60 detik — naskah 120-180 kata — tanpa intro (frame 0 langsung momen kunci + caption hook) — kalimat VO pertama adalah klaim judul — momen kunci boleh diulang multi-sudut sebagai ritme — berhenti di fakta/vonis terakhir, tanpa penutup A/B — untuk memecah satu peristiwa panas jadi beberapa video sempit + trivia evergreen — PAGAR TETAP PENUH: footage UEFA dilarang, sumber bersih + kredit wajib, akurasi tidak dilonggarkan, angka statis, caption tetap maks 3 kata; yang diambil struktur dan ritmenya, bukan kelonggaran sumber/akurasinya
+
+## angkaAnime
+Lini anime bahasa Inggris (spesifikasi lengkap `Anime.md`). Keputusan Bos 29 Nov 2026.
+- `visual`: gambar AI DILARANG TOTAL — hanya footage anime asli potongan pendek atau panel manga asli
+- `shorts`: ranking countdown kerangka Anime Baka dari data poll RESMI, tanpa CTA subscribe, tanpa outro — format poll jangan diusulkan terus-menerus (koreksi Bos 30 Nov 2026)
+- `panjang`: essay per bab, VO per bab diverifikasi satu-satu
+- `canvas`: Shorts 1080×1920 30 fps — panjang 1920×1080
+- `caption`: karaoke per kata font Anton, kata aktif kuning, duduk di BAR HITAM SOLID (tidak melayang di atas gambar), ganti tepat di detik akhir chunk
+- `panelManga`: edisi berwarna resmi, crop hindari watermark scanlator pojok kanan bawah, kartu berbingkai putih di atas latar blow-up blur, panel kecil wajib lebar tampil eksplisit + upscale Lanczos
+- `audio`: master sekitar −14,4 LUFS, true peak sekitar −1,3
+- `jamUpload`: Shorts 07.00 WIB — panjang 04.00 WIB utama, 07.00 WIB alternatif
+
+## mesinHyperFrames
+Mesin render HTML/CSS/GSAP ke MP4 (spesifikasi lengkap `HyperFrames.md`). Bukan lini konten.
+- `status`: CLI v0.10.2, terpasang dan terbukti di VM sejak 30 Nov 2026 — Remotion dihapus total di hari yang sama, jangan pasang lagi tanpa instruksi Bos
+- `envWajib`: `TMPDIR=~/workspace/.npm-tmp`, `ELECTRON_DISABLE_SANDBOX=1`, `HYPERFRAMES_CACHE_DIR=/opt/hf-cache` — registry online timeout, pakai example blank + registry lokal di clone
+- `alur`: init blank → tulis index.html → check 0 error sesudah tiap edit → snapshot dibaca sendiri → render → normalisasi loudness → gerbang frame MP4 final
+- `kontrak`: elemen berwaktu wajib clip + data-start + data-duration; satu timeline paused di `window.__timelines`; jangan tween opacity pada .clip; font lokal via @font-face; semua video/audio ber-id unik
+- `jebakanTerbukti`: audio komposisi wajib AAC .m4a (WAV gagal 416); tween fromTo berulang wajib immediateRender false; video data-start tidak boleh bersarang dalam elemen ber-data-start; img wajib lebar tampil eksplisit; render mentah bisa −21,6 LUFS jadi normalisasi + ukur ulang wajib
+- `performa`: satu render dalam satu waktu; video 60-95 detik berat = 20-36 menit render; persen render tidak bisa dibaca di tengah jalan
+- `telemetry`: usage note ke HeyGen TIDAK dijalankan, keputusan di tangan Bos
 
 ## audio
 - `pola`: VO Bos adalah tulang punggung semua lini, tidak diganti suara sintetis kecuali Bos yang meminta

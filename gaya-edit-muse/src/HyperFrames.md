@@ -1,0 +1,66 @@
+# HyperFrames — mesin produksi HTML ke MP4
+
+HyperFrames (HeyGen, open source, CLI v0.10.2) adalah mesin render video berbasis HTML/CSS/GSAP yang terpasang dan TERBUKTI jalan di VM ini sejak 30 November 2026. Ini bukan lini konten; ini mesin produksi lintas lini, dipakai lini Anime (MHA v3, Naruto Sus v1/v2) dan video panjang sport (Márquez "Kisah Terakhir"). Panduan praktis lengkapnya tinggal lokal di `~/workspace/hyperframes/PANDUAN-PRAKTIS.md`; file ini ringkasan yang mengikat.
+
+## Status terhadap Remotion
+
+Remotion DIHAPUS TOTAL dari VM atas perintah Bos 30 November 2026 dan tidak boleh dipasang lagi tanpa instruksi baru. HyperFrames adalah penggantinya untuk pekerjaan motion design yang dulu dicoba Remotion. Lini Serba Tahu tetap dilarang memakai mesin ini sebagai pengganti sistem Point Nemo tanpa perintah Bos.
+
+## Env wajib di VM ini (tanpa ini gagal)
+
+```bash
+export TMPDIR=~/workspace/.npm-tmp            # /tmp tmpfs cuma 512 MB
+export ELECTRON_DISABLE_SANDBOX=1             # SUID sandbox Chromium selalu gagal di VM ini
+export HYPERFRAMES_CACHE_DIR=/opt/hf-cache    # home group-writable; /opt tidak persisten antar VM
+```
+
+- Registry online timeout dari VM ini: proyek baru pakai `init --example blank` (offline); block registry disalin manual dari clone lokal `~/workspace/hyperframes/registry/`.
+- GSAP dimuat LOKAL dari `assets/` (salin dari proyek sebelumnya), bukan CDN.
+- Satu render dalam satu waktu. RAM VM sempit dan dibagi layanan platform.
+
+## Alur kerja (urutan mengikat)
+
+1. `npx hyperframes init <nama> --non-interactive --example blank --resolution portrait --skip-skills`
+2. Tulis `index.html` (folder `assets/` tidak dibuat otomatis, buat sendiri).
+3. `npx hyperframes check` — wajib **0 error** sesudah SETIAP edit.
+4. `npx hyperframes snapshot` pada detik kunci — frame WAJIB dibaca sendiri sebelum render.
+5. `npx hyperframes render` — MP4 keluar di `renders/`.
+6. Normalisasi loudness post-render (lihat bawah), lalu gerbang frame dari MP4 final.
+
+## Kontrak komposisi
+
+1. Setiap elemen berwaktu: `class="clip"` + `data-start` + `data-duration` (detik). Durasi video = `data-duration` root.
+2. Satu timeline GSAP paused per komposisi, didaftarkan di `window.__timelines`.
+3. Jangan tween `opacity`/`display` pada elemen `.clip` itu sendiri; animasikan anaknya.
+4. Jangan taruh CSS `transform` pada elemen yang di-transform GSAP.
+5. Deterministik total: dilarang `Date.now()`, `Math.random()` tanpa seed, fetch jaringan, `repeat: -1`.
+6. Font non-bawaan (mis. Anton) wajib `@font-face` ke file lokal di `assets/`.
+7. Semua `<video>`/`<audio>` wajib `id` unik.
+
+## Pelajaran produksi nyata (sudah kena, jangan ulangi)
+
+- **Audio komposisi wajib AAC `.m4a`.** WAV gagal dimuat check (HTTP 416).
+- **Tween `fromTo` berulang pada elemen overlay yang sama wajib `immediateRender: false`** di semua tween, kalau tidak kilatan/overlay macet tampil.
+- **Tumpukan judul intro wajib tween keluar eksplisit**; mengandalkan fade induk tidak cukup.
+- **`<video data-start>` TIDAK boleh bersarang** di dalam elemen lain yang juga ber-`data-start` (2 error check). Video harus elemen scene langsung.
+- **`<img>` dengan hanya max-width/max-height tampil pada ukuran NATURAL.** Elemen gambar kecil wajib lebar tampil eksplisit, kalau tidak tampil seukuran perangko.
+- **Caption diganti tepat di detik akhir chunk.** Menahan 0,12 detik menimbulkan ghost caption tumpang tindih.
+- **Render mentah bisa jauh di bawah target loudness** (pernah −21,6 LUFS). Normalisasi post-render wajib: loudnorm atau filter `volume` polos, lalu UKUR ULANG sebelum kirim. Target mengikuti lini (anime ≈ −14,4 LUFS; sport ≈ −14,5 LUFS).
+
+## Performa terukur di VM ini
+
+- Komposisi ringan 6 detik: ±30 detik render.
+- MHA 73,3 detik (berat): 19 menit 36 detik.
+- Top 5 Puskas 95,3 detik: 24 sampai 36 menit.
+- Naruto Sus 61,3 detik: ±28 sampai 32 menit.
+- Persen render tidak bisa dibaca di tengah jalan; jangan menjanjikan angka persen ke Bos.
+- Render bisa putus karena restart runtime; sebelum mengulang, cek folder `renders/` — file yang belum jadi bukan hasil.
+
+## Produksi massal
+
+- Variabel komposisi (`data-composition-variables` + `data-var-text`/`data-var-src`) + `batch.json` memungkinkan satu template dirender jadi banyak video (pola kartu ranking). Terbukti di proyek uji (2 output dari 1 template).
+- `--batch-concurrency` bawaan 1; di VM ini JANGAN dinaikkan.
+
+## Telemetry
+
+Skill resmi HyperFrames menyuruh agen mengirim "usage note" ke HeyGen setiap mulai. Itu TIDAK dijalankan. Keputusan menjalankan atau tidak ada di tangan Bos dan belum diputuskan.

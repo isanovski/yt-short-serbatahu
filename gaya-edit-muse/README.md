@@ -1,10 +1,19 @@
-# Gaya Edit Muse · Sistem Gaya Edit Video (PIL + Remotion)
+# Gaya Edit Muse · Sistem Gaya Edit Video (PIL + HyperFrames)
 
-Sistem gaya edit video vertikal 9:16 untuk semua lini video Isanovski: fakta Serba Tahu (animasi 2D Point Nemo, 1080×1920, 24 fps), sport (footage video + kartu data, 1080×1920, 30 fps), plus lini tes template, stickman, dan kartun 3D. Satu repo ini adalah peta keputusan tunggal: video jenis apa dikerjakan dengan sistem apa, lengkap dengan angka gayanya, supaya tidak ada lagi campur sistem atau salah klaim skill.
+Sistem gaya edit video vertikal 9:16 untuk semua lini video Isanovski: fakta Serba Tahu (animasi 2D Point Nemo, 1080×1920, 24 fps), sport (footage video + kartu data, 1080×1920, 30 fps), anime bahasa Inggris (footage anime asli dan panel manga, diproduksi dengan HyperFrames), plus lini tes template dan stickman. Satu repo ini adalah peta keputusan tunggal: video jenis apa dikerjakan dengan sistem apa, lengkap dengan angka gayanya, supaya tidak ada lagi campur sistem atau salah klaim skill.
 
 Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri, dirangkai mengikuti pola struktur repo template yang rapi: semua isi yang bisa diganti terpusat di satu file `src/konten.md`.
 
-## Status terbaru — 27 November 2026
+## Status terbaru — 1 Desember 2026
+
+- DUA entri baru terdaftar: lini **Anime** bahasa Inggris (`src/Anime.md`) dan mesin produksi
+  **HyperFrames** (`src/HyperFrames.md`). Lini anime: gambar AI dilarang total, visual hanya
+  footage anime asli atau panel manga asli. HyperFrames (CLI v0.10.2) terpasang dan terbukti
+  di VM sejak 30 Nov 2026, dipakai lini anime (MHA v3, Naruto Sus v1/v2) dan video panjang
+  sport Márquez. **Remotion dihapus total dari VM 30 Nov 2026** dan tidak dipasang lagi
+  tanpa instruksi Bos.
+
+## Status sebelumnya — 27 November 2026
 
 - Repo induk `yt-short-serbatahu` memuat dua lini: Serba Tahu (@serbatahumedia) dengan DUA style
   yang diakui (2D Point Nemo di `skill/2d/` dan Video foto/footage di `skill/video/`, kit terpisah
@@ -27,6 +36,8 @@ Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri,
 4. Buat episode baru lewat template eksekusi di `template/` (salinan kerja kanonis lokal di `~/workspace/template-muse/`): isi kontrak JSON-nya, lalu jalankan driver `mesin/buat.py`. Jangan merakit ulang dari folder episode lama.
 5. Sebelum kirim ke Bos, jalankan gerbang kirim di file sistemnya: ekstrak frame dari MP4 final dan periksa sendiri.
 6. Kalau angka di file sistem beda dengan `src/konten.md`, yang menang adalah `src/konten.md`.
+
+Cara eksekusi teknisnya (edit video 100 persen kode di Linux VPS: persiapan, komposit PIL + ffmpeg, jebakan yang sudah terbukti) ada di `TUTORIAL-EDIT-VIDEO-VPS.md` di folder ini.
 
 ## Isi `src/konten.md`
 - `peta`: lini → sistem → status (terkunci, standar, eksperimen)
@@ -61,6 +72,8 @@ gaya-edit-muse/
 │   ├── SerbaTahu.md      # sistem Point Nemo (terkunci)
 │   ├── Sport.md          # sistem sport Muse
 │   ├── SportTigaStyle.md # tiga style Shorts sport terkunci: A Cutout Pop-up, B Selingan, C Revisi Terakhir
+│   ├── Anime.md          # lini anime bahasa Inggris: footage anime asli + panel manga, tanpa gambar AI
+│   ├── HyperFrames.md    # mesin produksi HTML ke MP4 (lintas lini, pengganti Remotion)
 │   ├── StudiKanalSport.md # studi kanal sport yang terbukti monet + pelajaran terapan
 │   ├── Eksperimen.md     # template & pack pihak ketiga + aturan klaim
 │   └── LiniLain.md       # stickman + kartun 3D
