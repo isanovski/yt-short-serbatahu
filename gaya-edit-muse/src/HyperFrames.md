@@ -1,6 +1,12 @@
 # HyperFrames — mesin produksi HTML ke MP4
 
-HyperFrames (HeyGen, open source, CLI v0.10.2) adalah mesin render video berbasis HTML/CSS/GSAP yang terpasang dan TERBUKTI jalan di VM ini sejak 30 November 2026. Ini bukan lini konten; ini mesin produksi lintas lini, dipakai lini Anime (MHA v3, Naruto Sus v1/v2) dan video panjang sport (Márquez "Kisah Terakhir"). Panduan praktis lengkapnya tinggal lokal di `~/workspace/hyperframes/PANDUAN-PRAKTIS.md`; file ini ringkasan yang mengikat.
+HyperFrames (HeyGen, open source, CLI v0.10.2) adalah mesin render video berbasis HTML/CSS/GSAP yang terpasang dan TERBUKTI jalan di VM ini sejak 30 November 2026. Ini bukan lini konten; ini mesin produksi lintas lini, dipakai lini Anime (MHA v3, Naruto Sus v1/v2), video panjang sport (Márquez "Kisah Terakhir"), dan Shorts sport Style C (Audero vs Isco, final v4). Panduan praktis lengkapnya tinggal lokal di `~/workspace/hyperframes/PANDUAN-PRAKTIS.md`; file ini ringkasan yang mengikat.
+
+## Skill resmi dan registry (aturan Bos 2 Desember 2026)
+
+- Skill resmi HyperFrames TERPASANG di `~/workspace/custom-skills/` (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`) sejak 2 Desember 2026. Produksi mengikuti playbook skill itu. Baris perintah telemetri/"usage note" DICABUT dari salinannya dan telemetri CLI dimatikan global (terverifikasi `disabled`); sumber di clone tidak diubah. Jangan jalankan `hyperframes events` atau kirim feedback/telemetry apa pun ke HeyGen.
+- MCP resmi HeyGen (`https://mcp.heygen.com/mcp/hyperframes/`) ADA tapi BELUM terhubung ke Muse. Jalur yang dipakai adalah registry lokal di clone.
+- **Perlakuan teks dan data WAJIB memakai block/component resmi registry HyperFrames** (registry lokal di clone, 456 item), BUKAN kartu/panel buatan sendiri. Panel hitam raksasa yang menutupi layar DITOLAK Bos ("jelek bgt, gk kreatif, nutupin layar").
 
 ## Status terhadap Remotion
 
@@ -36,6 +42,11 @@ export HYPERFRAMES_CACHE_DIR=/opt/hf-cache    # home group-writable; /opt tidak 
 5. Deterministik total: dilarang `Date.now()`, `Math.random()` tanpa seed, fetch jaringan, `repeat: -1`.
 6. Font non-bawaan (mis. Anton) wajib `@font-face` ke file lokal di `assets/`.
 7. Semua `<video>`/`<audio>` wajib `id` unik.
+8. **Lapisan video wajib KONTINU dari detik 0 sampai akhir.** Jeda antar kalimat VO yang tidak ditutupi klip menampilkan latar root hitam (celah hitam antar adegan, kena di Audero v1). Setiap celah ditutup: klip diperpanjang atau frame terakhirnya dibekukan (freeze frame) sampai nempel ke klip berikutnya.
+
+## Aturan watermark jangkar (Bos 2 Desember 2026, berlaku semua edit video)
+
+Watermark dipasang DULU di awal edit sebagai jangkar tetap; semua elemen lain (teks, chip, kartu, label) menyesuaikan posisinya supaya tidak tabrakan dengan watermark. Tidak ada elemen yang masuk wilayah watermark. Pemicunya Short Audero v2: pill FOTMOB nempel watermark kiri atas. Watermark tidak digeser demi elemen lain; elemen lain yang pindah.
 
 ## Pelajaran produksi nyata (sudah kena, jangan ulangi)
 
@@ -47,12 +58,23 @@ export HYPERFRAMES_CACHE_DIR=/opt/hf-cache    # home group-writable; /opt tidak 
 - **Caption diganti tepat di detik akhir chunk.** Menahan 0,12 detik menimbulkan ghost caption tumpang tindih.
 - **Render mentah bisa jauh di bawah target loudness** (pernah −21,6 LUFS). Normalisasi post-render wajib: loudnorm atau filter `volume` polos, lalu UKUR ULANG sebelum kirim. Target mengikuti lini (anime ≈ −14,4 LUFS; sport ≈ −14,5 LUFS).
 
+## Pelajaran Audero (Style C sport pertama pakai HyperFrames, 2 Desember 2026)
+
+Produksi ini makan empat versi: v1 sampai v3 ditolak Bos, v4 diterima. Pelajarannya mengikat untuk semua produksi HyperFrames berikutnya.
+
+- **Celah hitam antar adegan.** Jeda antar kalimat VO yang tidak ditutupi klip menampilkan latar root hitam penuh (tujuh celah 0,17 sampai 0,67 detik di v1). Gerbang wajib di MP4 final: `blackdetect` di seluruh file harus NOL interval hitam, termasuk scan ketat `d=0.04` (sensitivitas ±1 frame). Contact sheet tengah adegan TIDAK cukup; titik peralihan adegan wajib ikut diperiksa.
+- **Filter blur di styling block membunuh ketajaman angka.** Block number-pop-in versi awal membawa `filter: blur(...)` permanen, jadi angka rating tampil lunak berglow saat diam. Angka wajib Anton solid + stroke hitam, tanpa filter blur/glow pada keadaan diam; blur hanya boleh hidup selama animasi masuk dan berakhir di nol.
+- **Snapshot dulu, render belakangan.** Untuk desain yang belum terbukti, snapshot per adegan WAJIB dinilai Bos sebelum render penuh. Render desain yang belum disetujui membuang belasan menit per putaran (v1 sampai v3 bukti).
+- **CLI dipin 0.10.2** demi konsistensi antar versi dalam satu video. Update 0.10.7 tersedia, tapi menaikkan versi adalah keputusan Bos, bukan inisiatif agen.
+- **Audio antar versi disalin, bukan dicampur ulang.** Bila timing satu video tidak berubah antar versi, audio master diambil stream-copy dari master sebelumnya dan dibuktikan identik lewat MD5 stream; jangan mix ulang dan menebak parameter.
+
 ## Performa terukur di VM ini
 
 - Komposisi ringan 6 detik: ±30 detik render.
 - MHA 73,3 detik (berat): 19 menit 36 detik.
 - Top 5 Puskas 95,3 detik: 24 sampai 36 menit.
 - Naruto Sus 61,3 detik: ±28 sampai 32 menit.
+- Audero Style C 61,1 detik (komposisi hf2): 12 menit 27 detik.
 - Persen render tidak bisa dibaca di tengah jalan; jangan menjanjikan angka persen ke Bos.
 - Render bisa putus karena restart runtime; sebelum mengulang, cek folder `renders/` — file yang belum jadi bukan hasil.
 
@@ -63,4 +85,4 @@ export HYPERFRAMES_CACHE_DIR=/opt/hf-cache    # home group-writable; /opt tidak 
 
 ## Telemetry
 
-Skill resmi HyperFrames menyuruh agen mengirim "usage note" ke HeyGen setiap mulai. Itu TIDAK dijalankan. Keputusan menjalankan atau tidak ada di tangan Bos dan belum diputuskan.
+Skill resmi HyperFrames menyuruh agen mengirim "usage note" ke HeyGen setiap mulai. Itu TIDAK dijalankan. Per 2 Desember 2026 keputusannya TUNTAS atas persetujuan Bos: baris usage note dicabut dari salinan skill yang terpasang dan telemetri CLI dimatikan global. Jangan dihidupkan lagi tanpa instruksi baru Bos.
