@@ -7,6 +7,7 @@ HyperFrames (HeyGen, open source, CLI v0.10.2) adalah mesin render video berbasi
 - Skill resmi HyperFrames TERPASANG di `~/workspace/custom-skills/` (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`) sejak 2 Desember 2026. Produksi mengikuti playbook skill itu. Baris perintah telemetri/"usage note" DICABUT dari salinannya dan telemetri CLI dimatikan global (terverifikasi `disabled`); sumber di clone tidak diubah. Jangan jalankan `hyperframes events` atau kirim feedback/telemetry apa pun ke HeyGen.
 - MCP resmi HeyGen (`https://mcp.heygen.com/mcp/hyperframes/`) ADA tapi BELUM terhubung ke Muse. Jalur yang dipakai adalah registry lokal di clone.
 - **Perlakuan teks dan data WAJIB memakai block/component resmi registry HyperFrames** (registry lokal di clone, 456 item), BUKAN kartu/panel buatan sendiri. Panel hitam raksasa yang menutupi layar DITOLAK Bos ("jelek bgt, gk kreatif, nutupin layar").
+- **Template video sekarang pakai HyperFrames saja** (aturan Bos 2 Desember 2026, 12.16 WIB): block/component/contoh komposisi/tema dari registry dipilih BERAGAM — acak di dalam yang cocok — dan disesuaikan kebutuhan tiap video; BUKAN template buatan sendiri dan BUKAN satu pola yang diulang persis antar video. Aturan channel tetap di atas aturan ini: angka statis, watermark jangkar, zona aman, visual membuktikan kalimat VO, dan snapshot dinilai Bos sebelum render.
 
 ## Status terhadap Remotion
 
