@@ -6,11 +6,12 @@ Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri,
 
 ## Status terbaru — 3 Desember 2026
 
-- Style Shorts Aspal Rumput KEEMPAT terdaftar: **Style D: Label Nempel** — kompilasi momen
-  bola tanpa intro, tanpa VO, tanpa caption narasi; label nama tracking + lingkaran sorot +
-  teks meme + teks vonis kuning. Dibungkus dari studi @fooftly, @galinhofc, dan @chientdshorts.
-  Spesifikasi lengkap di `~/workspace/gaya-edit-sport/STYLE-D-LABEL-NEMPEL.md`. Satu video
-  satu style tetap berlaku: A, B, C, D tidak dicampur.
+- Style D: Label Nempel **DITUTUP Bos 2026-12-03 malam**: video tes Jay Idzes final v1
+  ditolak Bos, rebuild final v2 juga dinilai jelek, Bos memerintahkan fokus hanya ke
+  Style A, B, C. Style D tidak diproduksi lagi tanpa instruksi baru Bos. Spesifikasi
+  `~/workspace/gaya-edit-sport/STYLE-D-LABEL-NEMPEL.md` disimpan sebagai arsip studi
+  @fooftly, @galinhofc, dan @chientdshorts, bukan style aktif. Satu video satu style
+  tetap berlaku untuk A, B, C.
 
 ## Status terbaru — 1 Desember 2026
 
