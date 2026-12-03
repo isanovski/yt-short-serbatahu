@@ -4,7 +4,7 @@ File pusat repo ini. Peta keputusan, prinsip inti, dan semua angka gaya tiap sis
 
 ## peta
 - `serbaTahu`: Sistem Point Nemo — TERKUNCI, satu-satunya untuk Serba Tahu — template eksekusi `template/serba-tahu/`
-- `sport`: Sistem Sport Muse — standar lini sport — template eksekusi `template/sport/` — studi kanal pembanding: `StudiKanalSport.md` — Shorts punya TIGA style resmi terkunci (dibekukan 26 Nov 2026): A Cutout Pop-up, B Selingan, C Revisi Terakhir — spesifikasi lengkap `SportTigaStyle.md`, angka ringkas di `tigaStyleSport` bawah
+- `sport`: Sistem Sport Muse — standar lini sport — template eksekusi `template/sport/` — studi kanal pembanding: `StudiKanalSport.md` — Shorts punya TIGA style resmi terkunci (dibekukan 26 Nov 2026): A Cutout Pop-up, B Selingan, C Revisi Terakhir — spesifikasi lengkap `SportTigaStyle.md`, angka ringkas di `tigaStyleSport` bawah — style KEEMPAT terdaftar 3 Des 2026: D Label Nempel (kompilasi label-tracking tanpa VO) — spesifikasi lengkap `StyleDLabelNempel.md`, dibungkus dari studi `StudiFooftly.md`, `StudiGalinho.md`, `StudiChienTD.md`
 - `eksperimen`: template dan pack pihak ketiga (Maliki, motion-skills) — bukan standar, wajib dilabeli eksperimen
 - `stickman`: skill `directing-stickman-videos`, Mode Autopilot — lini sendiri
 - `kartun3d`: skill `cartoon-3d-short` — lini sendiri, chat khusus — DITUTUP: Remotion dihapus total dari VM 30 Nov 2026
@@ -66,11 +66,12 @@ Lini anime bahasa Inggris (spesifikasi lengkap `Anime.md`). Keputusan Bos 29 Nov
 ## mesinHyperFrames
 Mesin render HTML/CSS/GSAP ke MP4 (spesifikasi lengkap `HyperFrames.md`). Bukan lini konten.
 - `status`: CLI v0.10.2, terpasang dan terbukti di VM sejak 30 Nov 2026 — Remotion dihapus total di hari yang sama, jangan pasang lagi tanpa instruksi Bos
-- `envWajib`: `TMPDIR=~/workspace/.npm-tmp`, `ELECTRON_DISABLE_SANDBOX=1`, `HYPERFRAMES_CACHE_DIR=/opt/hf-cache` — registry online timeout, pakai example blank + registry lokal di clone
+- `envWajib`: `TMPDIR=~/workspace/.npm-tmp`, `ELECTRON_DISABLE_SANDBOX=1`, `HYPERFRAMES_CACHE_DIR=/opt/hf-cache` — pakai example blank; registry resmi 448 entry (210 block + 238 component) lewat `npx hyperframes catalog`, dipasang HANYA dengan `hyperframes add <nama>` (class CSS peniru nama block BUKAN pemakaian registry); pilih entry sesuai video yang dibahas; referensi CDN entry wajib self-host ke `assets/`
 - `alur`: init blank → tulis index.html → check 0 error sesudah tiap edit → snapshot dibaca sendiri → render → normalisasi loudness → gerbang frame MP4 final
 - `kontrak`: elemen berwaktu wajib clip + data-start + data-duration; satu timeline paused di `window.__timelines`; jangan tween opacity pada .clip; font lokal via @font-face; semua video/audio ber-id unik
 - `jebakanTerbukti`: audio komposisi wajib AAC .m4a (WAV gagal 416); tween fromTo berulang wajib immediateRender false; video data-start tidak boleh bersarang dalam elemen ber-data-start; img wajib lebar tampil eksplisit; render mentah bisa −21,6 LUFS jadi normalisasi + ukur ulang wajib
 - `performa`: satu render dalam satu waktu; video 60-95 detik berat = 20-36 menit render; persen render tidak bisa dibaca di tengah jalan
+- `registry`: katalog resmi 448 entry (210 block + 238 component) via `npx hyperframes catalog`; sah HANYA bila dipasang `hyperframes add <nama>` ke proyek — CSS tulisan tangan peniru nama block dilarang diklaim sebagai registry; entry dipilih sesuai video yang dibahas; block lama berpanggung 1920×1080 wajib re-layout portrait; CDN entry wajib self-host; subtitle kunci sport: maks 4 kata per potong, kecil polos, motion langsung muncul tajam tanpa blur (`per-word-rise` edit source)
 - `telemetry`: usage note ke HeyGen TIDAK dijalankan, keputusan di tangan Bos
 
 ## audio

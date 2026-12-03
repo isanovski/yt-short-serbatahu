@@ -5,8 +5,15 @@ HyperFrames (HeyGen, open source, CLI v0.10.2) adalah mesin render video berbasi
 ## Skill resmi dan registry (aturan Bos 2 Desember 2026)
 
 - Skill resmi HyperFrames TERPASANG di `~/workspace/custom-skills/` (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`) sejak 2 Desember 2026. Produksi mengikuti playbook skill itu. Baris perintah telemetri/"usage note" DICABUT dari salinannya dan telemetri CLI dimatikan global (terverifikasi `disabled`); sumber di clone tidak diubah. Jangan jalankan `hyperframes events` atau kirim feedback/telemetry apa pun ke HeyGen.
-- MCP resmi HeyGen (`https://mcp.heygen.com/mcp/hyperframes/`) ADA tapi BELUM terhubung ke Muse. Jalur yang dipakai adalah registry lokal di clone.
-- **Perlakuan teks dan data WAJIB memakai block/component resmi registry HyperFrames** (registry lokal di clone, 456 item), BUKAN kartu/panel buatan sendiri. Panel hitam raksasa yang menutupi layar DITOLAK Bos ("jelek bgt, gk kreatif, nutupin layar").
+- MCP resmi HeyGen (`https://mcp.heygen.com/mcp/hyperframes/`) ADA tapi BELUM terhubung ke Muse. Jalur yang dipakai adalah katalog resmi registry lewat CLI (lihat bawah).
+- **Perlakuan teks dan data WAJIB memakai block/component resmi registry HyperFrames**, BUKAN kartu/panel buatan sendiri. Panel hitam raksasa yang menutupi layar DITOLAK Bos ("jelek bgt, gk kreatif, nutupin layar").
+- **Katalog resmi registry = 448 entry (210 block + 238 component)**, terverifikasi langsung 3 Desember 2026 lewat `npx hyperframes catalog` (pencarian: `catalog --query <kata>` dan `catalog --tag <tag>`). Angka lama "456 item dari registry lokal di clone" DICABUT.
+- **Pemakaian registry HANYA sah bila entry dipasang dengan `hyperframes add <nama>`** ke proyek (masuk ke `compositions/`). Class CSS tulisan tangan yang meniru nama block BUKAN pemakaian registry dan DILARANG diklaim sebagai template registry (pelajaran kasus hf/hf2 Blunder Fatal: nama block ditiru di CSS sendiri, registry resminya tidak pernah terpasang).
+- **Pilih entry yang SESUAI dengan video yang dibahas** (perintah Bos 3 Desember 2026): petakan dulu kebutuhan elemen video (judul, caption, kartu data, transisi, efek) ke katalog sebelum membangun; jangan asal template dan jangan memaksakan entry yang tidak cocok.
+- **Registry dua generasi.** Component format baru bebas resolusi dan langsung benar di portrait. Block format lama berpanggung tetap 1920×1080 landscape dan TIDAK diskalakan ke host portrait — wajib re-layout manual dari source-nya sebelum layak pakai Shorts.
+- **Semua entry membawa referensi CDN (GSAP + Google Fonts) yang TIDAK terjangkau browser headless VM ini.** Wajib self-host GSAP dan font ke `assets/` proyek dan arahkan referensi pada copy terpasang ke file lokal.
+- **Entry `glitch`, `flash-through-white`, dan `cinematic-zoom` berbentuk halaman demo "blueprint"**, bukan transisi drop-in; efek mentahnya dibedah dari source-nya sebelum dipakai.
+- **Caption format lama (`caption-kinetic-slam`) daftar katanya hardcoded dan berpanggung landscape**; alur resminya: `add` → edit source ke 1080×1920 + ganti kata sendiri. Untuk subtitle kunci lini sport berlaku aturan Bos 3 Desember 2026: maksimal 4 kata per potong, kecil polos seperti subtitle biasa, motion kata langsung muncul tajam TANPA blur (component acuan `per-word-rise` yang diedit source-nya).
 - **Template video sekarang pakai HyperFrames saja** (aturan Bos 2 Desember 2026, 12.16 WIB): block/component/contoh komposisi/tema dari registry dipilih BERAGAM — acak di dalam yang cocok — dan disesuaikan kebutuhan tiap video; BUKAN template buatan sendiri dan BUKAN satu pola yang diulang persis antar video. Aturan channel tetap di atas aturan ini: angka statis, watermark jangkar, zona aman, visual membuktikan kalimat VO, dan snapshot dinilai Bos sebelum render.
 
 ## Status terhadap Remotion
@@ -21,8 +28,8 @@ export ELECTRON_DISABLE_SANDBOX=1             # SUID sandbox Chromium selalu gag
 export HYPERFRAMES_CACHE_DIR=/opt/hf-cache    # home group-writable; /opt tidak persisten antar VM
 ```
 
-- Registry online timeout dari VM ini: proyek baru pakai `init --example blank` (offline); block registry disalin manual dari clone lokal `~/workspace/hyperframes/registry/`.
-- GSAP dimuat LOKAL dari `assets/` (salin dari proyek sebelumnya), bukan CDN.
+- Proyek baru pakai `init --example blank`; block/component registry dipasang ke proyek dengan `hyperframes add <nama>` (BUKAN disalin manual dari clone — salinan manual bukan pemakaian registry, lihat seksi registry di atas).
+- GSAP dan font dimuat LOKAL dari `assets/` (self-host), bukan CDN — referensi CDN bawaan entry registry tidak terjangkau browser headless VM ini.
 - Satu render dalam satu waktu. RAM VM sempit dan dibagi layanan platform.
 
 ## Alur kerja (urutan mengikat)
