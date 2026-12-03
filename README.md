@@ -1,73 +1,97 @@
-# yt-short-serbatahu
+# Gaya Edit Muse · Sistem Gaya Edit Video (PIL + HyperFrames)
 
-Sistem produksi video fakta **Serba Tahu** (@serbatahumedia, YouTube Shorts dan Facebook).
-Diperbarui 21 November 2026: style Serba Tahu dipecah dua supaya tidak menumpuk campur.
+Sistem gaya edit video vertikal 9:16 untuk semua lini video Isanovski: fakta Serba Tahu (animasi 2D Point Nemo, 1080×1920, 24 fps), sport (footage video + kartu data, 1080×1920, 30 fps), anime bahasa Inggris (footage anime asli dan panel manga, diproduksi dengan HyperFrames), plus lini tes template dan stickman. Satu repo ini adalah peta keputusan tunggal: video jenis apa dikerjakan dengan sistem apa, lengkap dengan angka gayanya, supaya tidak ada lagi campur sistem atau salah klaim skill.
 
-## Status terbaru — 27 November 2026
+Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri, dirangkai mengikuti pola struktur repo template yang rapi: semua isi yang bisa diganti terpusat di satu file `src/konten.md`.
 
-Repo ini memuat dua lini:
+## Status terbaru — 3 Desember 2026
 
-- **Serba Tahu** (@serbatahumedia) — dua style yang diakui: 2D Point Nemo (`skill/2d/`, kit di
-  `kit/2d/`) dan Video foto/footage (`skill/video/`, kit di `kit/video/`). Satu video satu style.
-- **Aspal Rumput** (@aspalrumput) — panduan gaya editnya ada di folder `gaya-edit-muse/`. Tiga
-  style Shorts sport DIBEKUKAN 26 November 2026: A Cutout Pop-up, B Selingan, C Revisi Terakhir
-  (spesifikasi di `gaya-edit-muse/src/SportTigaStyle.md`). Satu video satu style, dipilih sebelum
-  skrip ditulis.
+- Style Shorts Aspal Rumput KEEMPAT terdaftar: **Style D: Label Nempel** — kompilasi momen
+  bola tanpa intro, tanpa VO, tanpa caption narasi; label nama tracking + lingkaran sorot +
+  teks meme + teks vonis kuning. Dibungkus dari studi @fooftly, @galinhofc, dan @chientdshorts.
+  Spesifikasi lengkap di `~/workspace/gaya-edit-sport/STYLE-D-LABEL-NEMPEL.md`. Satu video
+  satu style tetap berlaku: A, B, C, D tidak dicampur.
 
-Peta keputusan tunggal: `gaya-edit-muse/src/konten.md` menang atas berkas lain. Aturan lanskap
-sport ada di `gaya-edit-muse/src/Sport.md`. Footage kompetisi UEFA dilarang total, kecuali
-pengecualian eksplisit per episode.
+## Status terbaru — 1 Desember 2026
 
-**Urutan baca untuk agen AI yang baru meng-clone repo ini:** README ini →
-`gaya-edit-muse/README.md` → `gaya-edit-muse/src/konten.md` → berkas style yang relevan dengan
-tugasnya.
+- DUA entri baru terdaftar: lini **Anime** bahasa Inggris (`src/Anime.md`) dan mesin produksi
+  **HyperFrames** (`src/HyperFrames.md`). Lini anime: gambar AI dilarang total, visual hanya
+  footage anime asli atau panel manga asli. HyperFrames (CLI v0.10.2) terpasang dan terbukti
+  di VM sejak 30 Nov 2026, dipakai lini anime (MHA v3, Naruto Sus v1/v2) dan video panjang
+  sport Márquez. **Remotion dihapus total dari VM 30 Nov 2026** dan tidak dipasang lagi
+  tanpa instruksi Bos.
 
-Catatan: mesin eksekusi video (template-muse) dan berkas produksi per episode TIDAK ada di repo
-ini. Repo ini berisi panduan, skill, dan kit.
+## Status sebelumnya — 27 November 2026
 
-## Dua style Serba Tahu
+- Repo induk `yt-short-serbatahu` memuat dua lini: Serba Tahu (@serbatahumedia) dengan DUA style
+  yang diakui (2D Point Nemo di `skill/2d/` dan Video foto/footage di `skill/video/`, kit terpisah
+  di `kit/2d/` dan `kit/video/`), dan panduan gaya edit Aspal Rumput (@aspalrumput) di folder ini.
+- TIGA style Shorts Aspal Rumput DIBEKUKAN 26 November 2026: A Cutout Pop-up, B Selingan,
+  C Revisi Terakhir. Spesifikasi lengkap di `src/SportTigaStyle.md`. Satu video satu style,
+  dipilih sebelum skrip ditulis, tidak dicampur.
+- Peta keputusan tunggal tetap `src/konten.md`, yang menang atas berkas lain. Aturan lanskap
+  sport ada di `src/Sport.md`. Footage kompetisi UEFA dilarang total, kecuali pengecualian
+  eksplisit per episode.
+- Urutan baca yang disarankan untuk agen AI yang baru meng-clone repo ini: README akar repo →
+  README folder ini → `src/konten.md` → berkas style yang relevan dengan tugasnya.
+- Mesin eksekusi video (template-muse) dan berkas produksi per episode TIDAK berada di repo ini;
+  repo ini berisi panduan, skill, dan kit.
 
-Satu video memakai satu style. Indeks lengkap: `skill/SKILL.md`.
+## Cara pakai
+1. Baca `src/konten.md` dulu. Di situ ada peta keputusan, prinsip inti, dan semua angka gaya tiap sistem.
+2. Buka file sistem sesuai lini di `src/` (SerbaTahu, Sport, Eksperimen, LiniLain) untuk cara kerja lengkapnya.
+3. Kerjakan video mengikuti file sistem itu. Satu video, satu sistem.
+4. Buat episode baru lewat template eksekusi di `template/` (salinan kerja kanonis lokal di `~/workspace/template-muse/`): isi kontrak JSON-nya, lalu jalankan driver `mesin/buat.py`. Jangan merakit ulang dari folder episode lama.
+5. Sebelum kirim ke Bos, jalankan gerbang kirim di file sistemnya: ekstrak frame dari MP4 final dan periksa sendiri.
+6. Kalau angka di file sistem beda dengan `src/konten.md`, yang menang adalah `src/konten.md`.
 
-### 1. Style 2D — Point Nemo (style utama saat ini)
+Cara eksekusi teknisnya (edit video 100 persen kode di Linux VPS: persiapan, komposit PIL + ffmpeg, jebakan yang sudah terbukti) ada di `TUTORIAL-EDIT-VIDEO-VPS.md` di folder ini.
 
-Animasi 2D flat penuh digambar dengan kode (PIL), 1080x1920, 24 fps, di atas peta asli/diagram.
-Satu panggung per topik, kamera zoom/pan kontinu, angka sebagai alat peraga visual, kuis tebak
-dua ujung, caption kinetik per kata (center x 495), headline Anton center x 540, watermark
-@serbatahumedia. Alur VO dulu: naskah 230-280 kata 6 babak, Bos merekam tanpa membaca penanda
-babak, visual mengikuti timing suaranya. Audio dua stem, SFX variatif per babak, master sekitar
--14,5 LUFS, true peak maksimal -1,0. Figur orang/hewan gambar kode dilarang permanen.
+## Isi `src/konten.md`
+- `peta`: lini → sistem → status (terkunci, standar, eksperimen)
+- `prinsip`: 7 prinsip inti yang berlaku di semua lini
+- `angkaSerbaTahu`: canvas, zona aman, titik center, jumlah kata naskah, target loudness
+- `angkaSport`: canvas, caption, kartu, posisi, target loudness
+- `audio`: aturan bersama (VO dulu, SFX di-duck di bawah VO)
+- `template`: lokasi template eksekusi tiap lini, perintah drivernya, bukti tes, dan batas yang masih berlaku
 
-- Standar: `skill/2d/SKILL.md` (terkunci 17 November 2026, termasuk amendemen kit caption v6)
-- Kit: `kit/2d/` dan kit caption opsional `kit/2d/kit-v6/`
-- Episode: Pesawat 10 Km, Point Nemo, Diomede, Prancis 12 Zona Waktu, Rute Pesawat Lengkung,
-  Indonesia Lebih Lebar dari Amerika
+## Aset contoh
+Folder `public/contoh/` berisi hasil nyata sebagai acuan visual, bukan placeholder:
+- `poster-ronaldo-v4.png`: poster episode sport (hook + scrim).
+- `frame-juventus-v4.png`: kartu penjelasan seragam sistem sport di momen yang dikoreksi Bos.
+- `poster-rute-pesawat.png`: poster episode Serba Tahu sistem Point Nemo.
+Ganti atau tambah contoh di folder yang sama setiap ada hasil baru yang jadi acuan.
 
-### 2. Style Video — Foto dan Footage Asli
+## Audio
+Semua lini memakai pola yang sama: naskah dikirim ke Bos, Bos merekam, visual dan edit mengikuti timing suara Bos. SFX selalu di-duck di bawah VO. Target master sekitar -14,5 LUFS; true peak maksimal -1,0 untuk Serba Tahu dan sekitar -1,5 untuk sport. Detail per sistem ada di file sistem masing-masing.
 
-Foto dan footage asli full-frame sebagai tulang punggung (60-70 persen), lapisan ilustrasi dan
-kartu penjelas, kartu angka raksasa sebagai efek utama, caption per frasa. Standar v3 dibekukan
-12 November 2026, lineage builder v5 (acuan episode Wabah Menari).
+## Struktur folder
+```
+gaya-edit-muse/
+├── public/
+│   └── contoh/
+│       ├── frame-juventus-v4.png
+│       ├── poster-ronaldo-v4.png
+│       └── poster-rute-pesawat.png
+├── src/
+│   ├── index.md          # titik masuk: urutan baca repo ini
+│   ├── Root.md           # daftar sistem terdaftar + spesifikasinya
+│   ├── konten.md         # ✏️ semua isi yang bisa diganti (peta + angka gaya)
+│   ├── SerbaTahu.md      # sistem Point Nemo (terkunci)
+│   ├── Sport.md          # sistem sport Muse
+│   ├── SportTigaStyle.md # tiga style Shorts sport terkunci: A Cutout Pop-up, B Selingan, C Revisi Terakhir
+│   ├── Anime.md          # lini anime bahasa Inggris: footage anime asli + panel manga, tanpa gambar AI
+│   ├── HyperFrames.md    # mesin produksi HTML ke MP4 (lintas lini, pengganti Remotion)
+│   ├── StudiKanalSport.md # studi kanal sport yang terbukti monet + pelajaran terapan
+│   ├── Eksperimen.md     # template & pack pihak ketiga + aturan klaim
+│   └── LiniLain.md       # stickman + kartun 3D
+├── template/
+│   ├── sport/            # template eksekusi sport (prompt, kontrak JSON, mesin)
+│   └── serba-tahu/       # template eksekusi Point Nemo (prompt, kontrak JSON, mesin)
+├── README.md
+├── LICENSE
+└── .gitignore
+```
 
-- Standar: `skill/video/SKILL.md`, dokumen desain: `docs/Standar-Desain-Referensi.md`
-- Kit: `kit/video/`
-- Episode: era Petir sampai El Niño 2026
-
-## Isi repo
-
-- `skill/` — indeks style (`SKILL.md`) + standar lengkap per style (`2d/`, `video/`)
-- `kit/` — kit per style (`2d/`, `video/`). File kit lepas di akar `kit/` adalah salinan pra-pemecahan.
-- `kit-v6/` — salinan kit caption v6 (rumah kanonisnya sekarang di `kit/2d/kit-v6/`)
-- `episodes/` — folder produksi per episode; pengelompokan per style di `episodes/DAFTAR.md`
-- `data/` — paket caption (`caption-shorts-serba-tahu.md`) dan log produksi (`episodes-log.csv`)
-- `docs/` — catatan studi gaya (terbaru: bedah WonderWhy, 17 November 2026)
-- `gaya-edit-muse/` — panduan gaya edit lintas lini; folder ini juga memuat lini lain di luar
-  Serba Tahu (termasuk sport untuk channel @aspalrumput)
-
-## Aset biner (tidak disimpan di repo)
-
-Repo hanya berisi file teks. Font Anton, Bebas Neue, Space Grotesk, Archivo Black dari Google
-Fonts (OFL). Peta dari GeoJSON Natural Earth 10m admin-0 dan garis pantai GSHHG. Rekaman VO,
-frame render, dan MP4 final adalah arsip lokal.
-
-Kanal: Serba Tahu, @serbatahumedia di YouTube.
+## Lisensi
+Lihat `LICENSE`. Dokumen gaya internal untuk pekerjaan Isanovski, bukan template untuk dijual atau dibagikan sebagai produk.
