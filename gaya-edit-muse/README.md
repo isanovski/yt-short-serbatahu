@@ -4,6 +4,20 @@ Sistem gaya edit video vertikal 9:16 untuk semua lini video Isanovski: fakta Ser
 
 Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri, dirangkai mengikuti pola struktur repo template yang rapi: semua isi yang bisa diganti terpusat di satu file `src/konten.md`.
 
+## Status terbaru — 5 Desember 2026
+
+- Studi baru terdaftar: `src/StudiMatchVideosLuar.md` — pelajaran dari dua tutorial match videos bola luar (Calle Jakobsson dan BrandNewAi, dipelajari dari transkrip lengkap 5 Des 2026): Footballia sebagai pustaka pertandingan penuh, keluarga format match videos (satu match panjang, kompilasi satu pemain, Road to Final), disiplin panjang klip per jenis shot, dan dua format thumbnail video panjang (moment dan face). Resep pengelabuan Content ID dari dua video itu (zoom penanggal watermark, filter sebagai transformasi, acak urutan klip) dicatat sebagai DITOLAK, dan klaim penghasilannya dicatat sebagai klaim pemasaran yang tidak terverifikasi.
+- Konteksnya: Bos memutuskan fokus penuh ke niche sport pada 5 Des 2026; channel bekas yang tadinya lini anime dialihkan menjadi channel sport bahasa Inggris untuk penonton luar negeri. Studi ini adalah panduan awal channel itu.
+
+## Status terbaru — 3 Desember 2026
+
+- Style D: Label Nempel **DITUTUP Bos 2026-12-03 malam**: video tes Jay Idzes final v1
+  ditolak Bos, rebuild final v2 juga dinilai jelek, Bos memerintahkan fokus hanya ke
+  Style A, B, C. Style D tidak diproduksi lagi tanpa instruksi baru Bos. Spesifikasi
+  `~/workspace/gaya-edit-sport/STYLE-D-LABEL-NEMPEL.md` disimpan sebagai arsip studi
+  @fooftly, @galinhofc, dan @chientdshorts, bukan style aktif. Satu video satu style
+  tetap berlaku untuk A, B, C.
+
 ## Status terbaru — 1 Desember 2026
 
 - DUA entri baru terdaftar: lini **Anime** bahasa Inggris (`src/Anime.md`) dan mesin produksi
