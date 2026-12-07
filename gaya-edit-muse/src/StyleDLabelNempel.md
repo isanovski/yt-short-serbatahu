@@ -1,4 +1,10 @@
-# STYLE D: LABEL NEMPEL — Lini Sport Aspal Rumput (@aspalrumput)
+# ⛔ DITUTUP — BUKAN STYLE AKTIF ⛔
+
+**Style D DITUTUP atas perintah Bos 2026-12-03 malam. Produksi Shorts Aspal Rumput HANYA Style A, B, dan C. Dokumen ini dipertahankan semata sebagai ARSIP studi (@fooftly, @galinhofc, @chientdshorts) — jangan mengeksekusi, jangan mengutipnya sebagai style yang berlaku, dan jangan memproduksi Style D lagi tanpa instruksi baru Bos.**
+
+---
+
+# STYLE D: LABEL NEMPEL — Lini Sport Aspal Rumput (@aspalrumput) [ARSIP — DITUTUP 2026-12-03]
 
 Style Shorts keempat lini sport, dibekukan sebagai gabungan terbaik dari studi tiga kanal kompilasi label-tracking per 3 Desember 2026: @fooftly (sistem teks meme + lingkaran + blur-fill), @galinhofc (label + cutout kepala + flash wash), @chientdshorts (bukti format kompilasi tanpa narasi bisa meledak). Dokumen ini mandiri: editor bisa mengeksekusi tanpa membaca tiga studi asal (tersalin di repo ini sebagai `StudiFooftly.md`, `StudiGalinho.md`, dan `StudiChienTD.md`).
 

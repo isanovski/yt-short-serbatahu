@@ -3,8 +3,7 @@
 File pusat repo ini. Peta keputusan, prinsip inti, dan semua angka gaya tiap sistem ada di sini. File sistem di folder yang sama berisi cara kerja lengkapnya. Kalau angka di file sistem beda dengan file ini, file ini yang menang.
 
 ## peta
-- `serbaTahu`: Sistem Point Nemo — TERKUNCI, satu-satunya untuk Serba Tahu — template eksekusi `template/serba-tahu/`
-- `sport`: Sistem Sport Muse — standar lini sport — template eksekusi `template/sport/` — studi kanal pembanding: `StudiKanalSport.md` — Shorts punya TIGA style resmi terkunci (dibekukan 26 Nov 2026): A Cutout Pop-up, B Selingan, C Revisi Terakhir — spesifikasi lengkap `SportTigaStyle.md`, angka ringkas di `tigaStyleSport` bawah — Style D Label Nempel **DITUTUP Bos 2026-12-03 malam** (video tes Idzes v1 ditolak, rebuild v2 juga dinilai jelek, perintah fokus hanya A/B/C): `StyleDLabelNempel.md` sekarang ARSIP studi dari `StudiFooftly.md`, `StudiGalinho.md`, `StudiChienTD.md`, BUKAN style aktif — mesin produksi aktif Shorts sport adalah HyperFrames (lihat `mesinHyperFrames` bawah), jalur PIL adalah legasi
+- `sport`: Sistem Sport Muse — standar lini sport — template eksekusi `template/sport/` — studi kanal pembanding: `StudiKanalSport.md` — studi match videos luar (Footballia, keluarga format match videos, thumbnail moment/face; resep pengelabuan Content ID-nya DITOLAK): `StudiMatchVideosLuar.md` — Shorts punya TIGA style resmi terkunci (dibekukan 26 Nov 2026): A Cutout Pop-up, B Selingan, C Revisi Terakhir — spesifikasi lengkap `SportTigaStyle.md`, angka ringkas di `tigaStyleSport` bawah — Style D Label Nempel **DITUTUP Bos 2026-12-03 malam** (video tes Idzes v1 ditolak, rebuild v2 juga dinilai jelek, perintah fokus hanya A/B/C): `StyleDLabelNempel.md` sekarang ARSIP studi dari `StudiFooftly.md`, `StudiGalinho.md`, `StudiChienTD.md`, BUKAN style aktif — mesin produksi aktif Shorts sport adalah HyperFrames (lihat `mesinHyperFrames` bawah), jalur PIL adalah legasi
 - `eksperimen`: template dan pack pihak ketiga (Maliki, motion-skills) — bukan standar, wajib dilabeli eksperimen
 - `stickman`: skill `directing-stickman-videos`, Mode Autopilot — lini sendiri
 - `kartun3d`: skill `cartoon-3d-short` — lini sendiri, chat khusus — DITUTUP: Remotion dihapus total dari VM 30 Nov 2026
@@ -23,16 +22,6 @@ File pusat repo ini. Peta keputusan, prinsip inti, dan semua angka gaya tiap sis
 ## template
 Template eksekusi tinggal di folder `template/` repo ini sebagai salinan snapshot. Salinan kerja kanonis lokal ada di `~/workspace/template-muse/`. Episode baru WAJIB dibuat lewat driver template, bukan merakit ulang dari folder episode lama.
 - `sport`: **JALUR LEGASI mesin lama (PIL), BUKAN jalur baku sekarang** — produksi aktif memakai HyperFrames (lihat `mesinHyperFrames`). Catatan legasi: prompt `PROMPT-SKRIP.md`, kontrak `naskah/contoh.json`, driver `python3 mesin/buat.py naskah/<episode>.json --vo <vo.wav> --klipdir <folder-klip> --keluar <mp4>`. Teruji 18 Nov 2026: contoh Ronaldo direproduksi dari JSON saja, alignment 232/232 token, caption 88 potong maksimal 3 kata (standar caption LAMA, sudah digantikan aturan kunci 3 Des 2026 di `angkaSport`), jendela overlay sama persis dengan final v4 yang di-acc Bos.
-- `serbaTahu`: prompt `PROMPT-NASKAH.md`, kontrak `naskah/contoh.json`, driver `python3 mesin/buat.py naskah/<episode>.json --vo <vo.wav> --keluar <mp4>` (opsi `--babak` untuk subset). Teruji 18 Nov 2026: babak 1-2 episode Prancis 12 Zona Waktu dirender dari JSON saja (30,75 detik), frame hook, kartu angka Kertas Stiker, pill kuis, dan penghitung lolos pemeriksaan sendiri.
-- Batas template Serba Tahu yang masih berlaku: panggung kustom per topik (globe gnomonic, diagram khusus) tetap ditulis sebagai modul perluasan lewat `panggung.jenis: "kustom"`; peraga `rute` terpasang tapi belum teruji render; sorot wilayah bertahap belum ada (sorot tampil sekaligus); render peta lambat, sekitar 1-1,6 detik per frame.
-
-## angkaSerbaTahu
-- `canvas`: 1080×1920, 24 fps, animasi 2D penuh digambar kode (PIL)
-- `zonaAman`: x 62-928, y 162-1598
-- `centerHeadline`: x 540 — `centerCaption`: x 495 (watermark juga x 495)
-- `naskah`: 230-280 kata, 6 babak, kalimat terakhir melingkar ke klaim pembuka
-- `visualDiamMaks`: 10 detik — `transisiBabak`: ganti warna latar, crossfade 0,5 detik
-- `audio`: master sekitar -14,5 LUFS, true peak maksimal -1,0
 
 ## angkaSport
 - `canvas`: 1080×1920, 30 fps

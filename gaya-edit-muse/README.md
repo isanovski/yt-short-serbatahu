@@ -1,6 +1,11 @@
-# Gaya Edit Muse · Sistem Gaya Edit Video (PIL + HyperFrames)
+# Football Edit Playbook · Sistem Gaya Edit Video (PIL + HyperFrames)
 
-Sistem gaya edit video vertikal 9:16 untuk semua lini video Isanovski: fakta Serba Tahu (animasi 2D Point Nemo, 1080×1920, 24 fps), sport (footage video + kartu data, 1080×1920, 30 fps), anime bahasa Inggris (footage anime asli dan panel manga, diproduksi dengan HyperFrames), plus lini tes template dan stickman. Satu repo ini adalah peta keputusan tunggal: video jenis apa dikerjakan dengan sistem apa, lengkap dengan angka gayanya, supaya tidak ada lagi campur sistem atau salah klaim skill.
+## Status terbaru — 7 Desember 2026
+
+- Repo ini GANTI NAMA dari `yt-short-serbatahu` menjadi **football-edit-playbook** (keputusan Bos 2026-12-07) dan repo Kitman90 DIGABUNG ke sini sebagai folder `kitman90/` (README + `src/` lengkap: standar master, FooftlyLine, NarratedLine, RegistryFirst, EditingLessons, ProductionLanes, SourcesAndRights, Episodes). Tidak ada lagi repo Kitman90 terpisah.
+- **Serba Tahu DIHAPUS dari repo atas perintah Bos 2026-12-07** (sudah tidak akan dipakai lagi; Bos fokus penuh ke sport). File sistem dan studinya dibuang, bukan diarsipkan. Lini aktif: sport Indonesia Aspal Rumput dan football Inggris Kitman90.
+
+Sistem gaya edit video vertikal 9:16 untuk lini video Isanovski: sport (footage video + kartu data, 1080×1920, 30 fps) untuk Aspal Rumput dan Kitman90, anime bahasa Inggris (footage anime asli dan panel manga, diproduksi dengan HyperFrames), plus lini tes template dan stickman. Satu repo ini adalah peta keputusan tunggal: video jenis apa dikerjakan dengan sistem apa, lengkap dengan angka gayanya, supaya tidak ada lagi campur sistem atau salah klaim skill.
 
 Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri, dirangkai mengikuti pola struktur repo template yang rapi: semua isi yang bisa diganti terpusat di satu file `src/konten.md`.
 
@@ -45,7 +50,7 @@ Disusun oleh Muse untuk Isanovski. Isinya desain dan standar kerja Muse sendiri,
 
 ## Cara pakai
 1. Baca `src/konten.md` dulu. Di situ ada peta keputusan, prinsip inti, dan semua angka gaya tiap sistem.
-2. Buka file sistem sesuai lini di `src/` (SerbaTahu, Sport, Eksperimen, LiniLain) untuk cara kerja lengkapnya.
+2. Buka file sistem sesuai lini di `src/` (Sport, Eksperimen, LiniLain) untuk cara kerja lengkapnya.
 3. Kerjakan video mengikuti file sistem itu. Satu video, satu sistem.
 4. Buat episode baru lewat template eksekusi di `template/` (salinan kerja kanonis lokal di `~/workspace/template-muse/`): isi kontrak JSON-nya, lalu jalankan driver `mesin/buat.py`. Jangan merakit ulang dari folder episode lama.
 5. Sebelum kirim ke Bos, jalankan gerbang kirim di file sistemnya: ekstrak frame dari MP4 final dan periksa sendiri.
@@ -56,7 +61,6 @@ Cara eksekusi teknisnya (edit video 100 persen kode di Linux VPS: persiapan, kom
 ## Isi `src/konten.md`
 - `peta`: lini → sistem → status (terkunci, standar, eksperimen)
 - `prinsip`: 7 prinsip inti yang berlaku di semua lini
-- `angkaSerbaTahu`: canvas, zona aman, titik center, jumlah kata naskah, target loudness
 - `angkaSport`: canvas, caption, kartu, posisi, target loudness
 - `audio`: aturan bersama (VO dulu, SFX di-duck di bawah VO)
 - `template`: lokasi template eksekusi tiap lini, perintah drivernya, bukti tes, dan batas yang masih berlaku
@@ -65,11 +69,10 @@ Cara eksekusi teknisnya (edit video 100 persen kode di Linux VPS: persiapan, kom
 Folder `public/contoh/` berisi hasil nyata sebagai acuan visual, bukan placeholder:
 - `poster-ronaldo-v4.png`: poster episode sport (hook + scrim).
 - `frame-juventus-v4.png`: kartu penjelasan seragam sistem sport di momen yang dikoreksi Bos.
-- `poster-rute-pesawat.png`: poster episode Serba Tahu sistem Point Nemo.
 Ganti atau tambah contoh di folder yang sama setiap ada hasil baru yang jadi acuan.
 
 ## Audio
-Semua lini memakai pola yang sama: naskah dikirim ke Bos, Bos merekam, visual dan edit mengikuti timing suara Bos. SFX selalu di-duck di bawah VO. Target master sekitar -14,5 LUFS; true peak maksimal -1,0 untuk Serba Tahu dan sekitar -1,5 untuk sport. Detail per sistem ada di file sistem masing-masing.
+Semua lini memakai pola yang sama: naskah dikirim ke Bos, Bos merekam, visual dan edit mengikuti timing suara Bos. SFX selalu di-duck di bawah VO. Target master sekitar -14,5 LUFS; true peak sekitar -1,5 untuk sport. Detail per sistem ada di file sistem masing-masing.
 
 ## Struktur folder
 ```
@@ -83,7 +86,6 @@ gaya-edit-muse/
 │   ├── index.md          # titik masuk: urutan baca repo ini
 │   ├── Root.md           # daftar sistem terdaftar + spesifikasinya
 │   ├── konten.md         # ✏️ semua isi yang bisa diganti (peta + angka gaya)
-│   ├── SerbaTahu.md      # sistem Point Nemo (terkunci)
 │   ├── Sport.md          # sistem sport Muse
 │   ├── SportTigaStyle.md # tiga style Shorts sport terkunci: A Cutout Pop-up, B Selingan, C Revisi Terakhir
 │   ├── Anime.md          # lini anime bahasa Inggris: footage anime asli + panel manga, tanpa gambar AI
@@ -91,9 +93,9 @@ gaya-edit-muse/
 │   ├── StudiKanalSport.md # studi kanal sport yang terbukti monet + pelajaran terapan
 │   ├── Eksperimen.md     # template & pack pihak ketiga + aturan klaim
 │   └── LiniLain.md       # stickman + kartun 3D
+├── kitman90/             # sistem Kitman90 (full Inggris): README + src/ standar channel
 ├── template/
 │   ├── sport/            # template eksekusi sport (prompt, kontrak JSON, mesin)
-│   └── serba-tahu/       # template eksekusi Point Nemo (prompt, kontrak JSON, mesin)
 ├── README.md
 ├── LICENSE
 └── .gitignore

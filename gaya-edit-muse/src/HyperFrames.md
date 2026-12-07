@@ -18,7 +18,7 @@ HyperFrames (HeyGen, open source, CLI v0.10.2) adalah mesin render video berbasi
 
 ## Status terhadap Remotion
 
-Remotion DIHAPUS TOTAL dari VM atas perintah Bos 30 November 2026 dan tidak boleh dipasang lagi tanpa instruksi baru. HyperFrames adalah penggantinya untuk pekerjaan motion design yang dulu dicoba Remotion. Lini Serba Tahu tetap dilarang memakai mesin ini sebagai pengganti sistem Point Nemo tanpa perintah Bos.
+Remotion DIHAPUS TOTAL dari VM atas perintah Bos 30 November 2026 dan tidak boleh dipasang lagi tanpa instruksi baru. HyperFrames adalah penggantinya untuk pekerjaan motion design yang dulu dicoba Remotion.
 
 ## Env wajib di VM ini (tanpa ini gagal)
 
